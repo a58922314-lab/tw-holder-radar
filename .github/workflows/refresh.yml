@@ -120,7 +120,7 @@ jobs:
           node --check rules/a1-screening.js
           node --test tests/a1-screening.test.cjs
           node --test tests/industry-flow.test.cjs
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: .us-bottom-cache
           key: us-bottom-v2-${{ github.run_id }}-${{ github.run_attempt }}
@@ -161,6 +161,11 @@ jobs:
             echo '{"snapshots":[]}' > _site/data/auto_snapshots.json
           fi
           touch _site/.nojekyll
+      - name: Save US history before deployment
+        uses: actions/cache/save@v4
+        with:
+          path: .us-bottom-cache
+          key: us-bottom-v2-${{ github.run_id }}-${{ github.run_attempt }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
